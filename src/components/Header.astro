@@ -1,0 +1,151 @@
+---
+import LogoMark from './ui/LogoMark.astro';
+import { nav, site } from '../config/site';
+import { url, isActive } from '../lib/url';
+
+const pathname = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href={url('/')} aria-label={`${site.name}, home`}>
+      <LogoMark size={46} tone="white" />
+      <span class="wordmark">{site.name}</span>
+      <span class="divider" aria-hidden="true"></span>
+      <span class="fullname">Safe and Deployable<br />AI in Finance</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={url(item.href)} aria-current={isActive(item.href, pathname) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Mobile menu: native <details>, no JavaScript needed -->
+    <details class="nav-mobile">
+      <summary aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </summary>
+      <nav aria-label="Main (mobile)">
+        <ul>
+          {nav.map((item) => (
+            <li>
+              <a href={url(item.href)} aria-current={isActive(item.href, pathname) ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--navy-900);
+    border-bottom: 1px solid rgba(67, 200, 237, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    min-height: 82px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: var(--white);
+  }
+  .wordmark {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.85rem;
+    letter-spacing: 0.01em;
+  }
+  .divider {
+    width: 1px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.45);
+    margin-inline: 0.35rem;
+  }
+  .fullname {
+    font-size: 0.88rem;
+    line-height: 1.3;
+    color: var(--text-on-dark);
+  }
+  .nav-desktop ul {
+    display: flex;
+    gap: clamp(1rem, 2.4vw, 2.4rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-desktop a,
+  .nav-mobile a {
+    color: var(--text-on-dark);
+    text-decoration: none;
+    font-size: 0.98rem;
+    font-weight: 450;
+    padding-block: 0.6rem;
+    position: relative;
+    white-space: nowrap;
+  }
+  .nav-desktop a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.25s var(--ease);
+  }
+  .nav-desktop a:hover::after,
+  .nav-desktop a[aria-current='page']::after { transform: scaleX(1); }
+  .nav-desktop a:hover,
+  .nav-desktop a[aria-current='page'] { color: var(--white); }
+
+  .nav-mobile { display: none; position: relative; }
+  .nav-mobile summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    gap: 5px;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+  }
+  .nav-mobile summary::-webkit-details-marker { display: none; }
+  .nav-mobile summary span { width: 24px; height: 2px; background: var(--white); display: block; }
+  .nav-mobile nav {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 14px);
+    background: var(--navy-900);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius);
+    padding: var(--space-3) var(--space-5);
+    min-width: 220px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .nav-mobile ul { list-style: none; margin: 0; padding: 0; }
+  .nav-mobile li a { display: block; padding-block: 0.65rem; }
+  .nav-mobile a[aria-current='page'] { color: var(--accent); }
+
+  @media (max-width: 1080px) {
+    .nav-desktop { display: none; }
+    .nav-mobile { display: block; }
+  }
+  @media (max-width: 560px) {
+    .divider, .fullname { display: none; }
+    .wordmark { font-size: 1.5rem; }
+  }
+</style>

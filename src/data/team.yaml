@@ -1,0 +1,84 @@
+# Team profiles are opt-in: a profile is shown only when its owner has
+# approved the text and `public` is set to true. Never add personal details
+# (email, phone, location) beyond what the person has chosen to publish.
+- id: placeholder-lead
+  name: Research Lead
+  role: Research Lead
+  group: lead
+  affiliation: Affiliation to confirm
+  bio: Placeholder profile. Replace with an approved biography.
+  order: 1
+  placeholder: true
+  public: false
+- id: placeholder-researcher
+  name: Researcher Name
+  role: Researcher
+  group: researcher
+  affiliation: Affiliation to confirm
+  bio: Placeholder profile. Replace with an approved biography.
+  order: 10
+  placeholder: true
+  public: false
+- id: debela-desalegn-yadeta
+  name: Debela Desalegn Yadeta
+  role: Senior AI Researcher, Senior Data Scientist and AI/ML Engineer
+  group: researcher
+  affiliation: Addis Ababa University; Kifiya Financial Technology
+  bio: >-
+    Debela works on evidence grounding and evaluation at SDAIF, with a focus on
+    making AI-generated financial answers verifiable. He contributes to FinEntail-SMT,
+    a neuro-symbolic framework that checks LLM financial answers against their
+    evidence using SMT solvers, and leads development of the SDAIF website. His
+    broader research covers interpretable and trustworthy machine learning,
+    including attribution methods for tabular and diffusion models, and
+    multilingual evaluation of language models. He is a Senior Data Scientist at
+    Kifiya Financial Technology and a part-time Lecturer at Addis Ababa University,
+    where he received his BSc in Biomedical Engineering and MSc in Artificial
+    Intelligence.
+  links:
+    website: https://debelayadeta.github.io
+  sections:
+    - title: Interpretability of predictive and generative models
+      meta: MSc thesis, Addis Ababa University, 2022–2025 (independent, first-author)
+      items:
+        - "**FIFA**: a metaheuristic method that finds small, faithful sets of features to explain tabular models (Random Forest, XGBoost, CatBoost, TabNet). It improved sparsity, insertion/deletion AUC and stability by 75% over standard baselines."
+        - "**DiffuSAGE**: attributes generated image content to prompt tokens across the denoising process of Stable Diffusion, combining Shapley values with gradients. It improved Insertion AUC by 12.4% over DF-RISE/DF-CAM and was validated with a user study."
+        - "**Evaluation protocol**: tests faithfulness, sparsity, stability and robustness rather than how plausible an explanation looks."
+        - "**Outcome**: thesis evaluated as Excellent; three first-author manuscripts under review at IEEE Access."
+    - title: Multilingual and multimodal LLM evaluation
+      meta: International collaborations, 2024–present
+      items:
+        - "Led the Afaan Oromo components of Afri-MCQA (ACL 2026, Best Social Impact Paper Award), ProverbEval (Findings of NAACL 2025) and CaMMT (Findings of EMNLP 2025): data curation, cultural annotation, quality control and evaluation."
+        - "Contributed to CulturalRiddles, Ethio-ASR and a Ge'ez-script lexicon study (2026 preprints)."
+        - "**Finding**: models that are strong in English often fail on culturally grounded questions, and results depend heavily on evaluation design."
+    - title: Neuro-symbolic verification of LLM reasoning
+      meta: SDAIF, 2026
+      items:
+        - "Second author of FinEntail-SMT (AAAI-27 NeSy-FM Workshop), which uses the Z3 SMT solver to check whether evidence supports an LLM's financial answer."
+        - "Raised conclusive verification from 30.0% to 88.4% on 484 FinQA questions, and showed that about 1 in 5 PASS verdicts rested on a wrongly formalised value."
+    - title: Applied research in industry
+      meta: Kifiya, 2024–present
+      items:
+        - "Credit-risk and fraud models with explainability services, LLM-based explanations and stability monitoring (PSI/CSI) across 40+ financial products."
+    - title: Service
+      items:
+        - "Reviewer for NeurIPS (2025, 2026), AfricaNLP (2026, 2027) and PanAfriCon AI (2024–2026)."
+  order: 11
+  public: true
+
+- id: placeholder-collaborator
+  name: Collaborator Name
+  role: Collaborator
+  group: collaborator
+  affiliation: Affiliation to confirm
+  order: 20
+  placeholder: true
+  public: false
+- id: placeholder-student
+  name: Student Researcher
+  role: Student Researcher
+  group: student
+  affiliation: Affiliation to confirm
+  order: 30
+  placeholder: true
+  public: false

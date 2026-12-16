@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { visible } from '../../lib/content';
+import { url } from '../../lib/url';
+
+const research = (await visible('research')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await visible('projects')).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+---
+<BaseLayout title="Research" description="SDAIF research directions in formal verification, reliable LLMs, financial decision-making, trustworthy AI and neuro-symbolic AI.">
+  <PageHeader
+    eyebrow="Research"
+    title="Research directions"
+    lead="Our work connects formal verification, language models and financial decision-making, with the shared goal of AI that can be checked and trusted."
+  />
+  <section class="section section--subtle">
+    <div class="container grid grid--research">
+      {research.map((r) => <ResearchCard id={r.id} {...r.data} />)}
+    </div>
+  </section>
+  {projects.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Projects</h2>
+          <a href={url('/projects')}>All projects →</a>
+        </div>
+        <div class="grid grid--2">
+          {projects.map((p) => <ProjectCard id={p.id} data={p.data} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

@@ -1,0 +1,104 @@
+---
+/**
+ * Decorative hero illustration, rendered at build time as static SVG (no JS):
+ * a rising candlestick series, a glowing network surface, a small MDP graph
+ * and two formal-specification formulas (PCTL), following the branding concept.
+ */
+const W = 760;
+const H = 470;
+
+// Deterministic pseudo-random numbers so every build is identical.
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+// Candlesticks: an upward trend with noise.
+const candles = Array.from({ length: 26 }, (_, i) => {
+  const x = 150 + i * 23;
+  const trend = 360 - i * 11.5;
+  const open = trend + (rand() - 0.5) * 34;
+  const close = open - 6 - rand() * 26 + (rand() < 0.28 ? 34 : 0);
+  const top = Math.min(open, close) - 6 - rand() * 14;
+  const bottom = Math.max(open, close) + 6 + rand() * 14;
+  return { x, y: Math.min(open, close), h: Math.max(4, Math.abs(close - open)), top, bottom, o: 0.18 + (i / 26) * 0.5 };
+});
+
+// Network surface: rows of points on a rising sigmoid-like wave.
+const rows = 9;
+const step = 20;
+const sig = (x: number) => 1 / (1 + Math.exp(-(x - 470) / 75));
+const surface = Array.from({ length: rows }, (_, j) =>
+  Array.from({ length: Math.ceil((W - 60) / step) }, (_, i) => {
+    const x = 60 + i * step + j * 6;
+    const lift = 190 * sig(x) * (1 - j * 0.07);
+    const sag = 18 * Math.sin((x + j * 40) / 70);
+    return { x, y: 450 - lift - j * 9 + sag * (j / rows) };
+  }),
+);
+const rowPath = (pts: { x: number; y: number }[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+---
+<svg class="hero-visual" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hv-fade" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#43c8ed" stop-opacity="0" />
+      <stop offset="0.35" stop-color="#43c8ed" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#7fdaf3" stop-opacity="1" />
+    </linearGradient>
+    <filter id="hv-glow" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <radialGradient id="hv-halo" cx="0.72" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#2d83b8" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#2d83b8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width={W} height={H} fill="url(#hv-halo)" />
+
+  <!-- candlesticks -->
+  <g fill="#2d83b8" stroke="#2d83b8">
+    {candles.map((c) => (
+      <g opacity={c.o}>
+        <line x1={c.x + 5} x2={c.x + 5} y1={c.top} y2={c.bottom} stroke-width="1.2" />
+        <rect x={c.x} y={c.y} width="10" height={c.h} rx="1.5" stroke="none" />
+      </g>
+    ))}
+  </g>
+
+  <!-- network surface -->
+  <g fill="none" stroke="#43c8ed">
+    {surface.slice(1).map((r, j) => <path d={rowPath(r)} stroke-width="0.6" opacity={0.12 + (rows - j) * 0.02} />)}
+    {surface[0].map((p, i) => i % 2 === 0 && surface[rows - 1][i] && (
+      <path d={`M${p.x} ${p.y} L${surface[rows - 1][i].x} ${surface[rows - 1][i].y}`} stroke-width="0.5" opacity="0.12" />
+    ))}
+    <path d={rowPath(surface[0])} stroke="url(#hv-fade)" stroke-width="2" filter="url(#hv-glow)" />
+  </g>
+  <g fill="#7fdaf3">
+    {surface.map((r, j) => r.map((p, i) => (i + j) % 2 === 0 && p.x > 200 && (
+      <circle cx={p.x} cy={p.y} r={j === 0 ? 2.2 : 1.3} opacity={j === 0 ? 0.95 : 0.45} />
+    )))}
+  </g>
+
+  <!-- formal specification and MDP -->
+  <g class="spec">
+  <g font-family="'Source Serif 4', Georgia, serif" font-style="italic" fill="#43c8ed">
+    <text x="190" y="84" font-size="21">P≥0.95[F profit]</text>
+    <text x="200" y="345" font-size="20">ϕ ∈ PCTL</text>
+  </g>
+  <g fill="none" stroke="#43c8ed" stroke-width="1.5" opacity="0.85">
+    <circle cx="205" cy="200" r="14" />
+    <circle cx="262" cy="160" r="14" />
+    <circle cx="319" cy="200" r="14" />
+    <path d="M216 192 L250 168 M274 168 L308 192" />
+    <path d="M244 166 l6 2 -5 4 M302 184 l6 8 -8 -1" />
+  </g>
+  <text x="262" y="250" text-anchor="middle" font-family="'Inter Variable', Inter, sans-serif" font-size="18" fill="#43c8ed" letter-spacing="0.04em">MDP</text>
+  </g>
+</svg>
+
+<style>
+  .hero-visual {
+    width: 100%;
+    height: 100%;
+  }
+</style>

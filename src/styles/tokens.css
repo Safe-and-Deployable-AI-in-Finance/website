@@ -1,0 +1,68 @@
+/*
+ * SDAIF design tokens, derived from the "SDAIF Trustworthy Finance AI" branding concept.
+ * Change brand values here only; components consume the semantic tokens below.
+ */
+:root {
+  /* Brand palette */
+  --navy-950: #031626; /* hero / dark background */
+  --navy-900: #061d33; /* primary navy: header, logo */
+  --navy-800: #0a2945; /* secondary navy: cards on dark */
+  --navy-700: #12385c;
+  --navy-600: #1d4b75;
+  --blue-500: #2d83b8; /* secondary blue */
+  --blue-600: #1f6d9f; /* blue for text/links on white (AA) */
+  --cyan-400: #43c8ed; /* accent */
+  --cyan-300: #7fdaf3;
+  --white: #ffffff;
+  --gray-50: #f5f8fb; /* light background */
+  --gray-100: #e9eff5;
+  --gray-200: #d5dfe9;
+  --gray-500: #5b6f84;
+  --ink-700: #24364a; /* body text */
+  --ink-900: #0d1f33; /* headings on light */
+
+  /* Semantic tokens */
+  --bg: var(--white);
+  --bg-subtle: var(--gray-50);
+  --bg-dark: var(--navy-950);
+  --surface-dark: rgba(10, 41, 69, 0.72);
+  --text: var(--ink-700);
+  --text-strong: var(--ink-900);
+  --text-muted: var(--gray-500);
+  --text-on-dark: #f2f7fb;
+  --text-on-dark-muted: #a9bdd1;
+  --border: var(--gray-200);
+  --border-dark: rgba(67, 200, 237, 0.28);
+  --accent: var(--cyan-400);
+  --link: var(--blue-600);
+
+  /* Typography */
+  --font-serif: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.075rem);
+  --step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+  --step-2: clamp(1.4rem, 1.25rem + 0.7vw, 1.8rem);
+  --step-3: clamp(1.75rem, 1.45rem + 1.4vw, 2.6rem);
+  --step-4: clamp(2.2rem, 1.7rem + 2.4vw, 3.6rem);
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Shape and motion */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow: 0 1px 2px rgba(6, 29, 51, 0.06), 0 6px 18px rgba(6, 29, 51, 0.06);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --container: 1200px;
+}

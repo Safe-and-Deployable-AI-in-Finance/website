@@ -1,0 +1,59 @@
+---
+import Icon from './ui/Icon.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  id: string;
+  title: string;
+  summary: string;
+  icon: 'shield' | 'chip' | 'chart' | 'scale' | 'graph' | 'spark';
+}
+const { id, title, summary, icon } = Astro.props;
+---
+<a class="card" href={url(`/research/${id}`)}>
+  <span class="icon"><Icon name={icon} size={34} /></span>
+  <h3>{title}</h3>
+  <p>{summary}</p>
+  <span class="more">Learn more <Icon name="arrow" size={14} /></span>
+</a>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: var(--text);
+    height: 100%;
+    transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .card:hover {
+    border-color: var(--blue-500);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+    color: var(--text);
+  }
+  .icon {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius);
+    background: var(--navy-900);
+    color: var(--accent);
+  }
+  h3 { margin: var(--space-2) 0 0; }
+  p { margin: 0; font-size: 0.97rem; flex: 1; }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--link);
+  }
+</style>

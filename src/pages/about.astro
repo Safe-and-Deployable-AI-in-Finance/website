@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import { url } from '../lib/url';
+---
+<BaseLayout title="About" description="Background, mission, vision and objectives of SDAIF.">
+  <PageHeader
+    eyebrow="About"
+    title="Safe and Deployable AI in Finance"
+    lead="An independent research initiative on AI systems for finance that are trustworthy, verifiable and practical to deploy."
+  />
+  <section class="section">
+    <div class="container prose">
+      <!-- TODO (leads): confirm or rewrite this copy before launch. -->
+      <h2>Background</h2>
+      <p>
+        Financial institutions are adopting large language models and other AI systems quickly, yet the
+        methods for checking whether these systems are correct, safe and appropriate for regulated use are
+        still immature. SDAIF brings together researchers working on formal methods, machine learning and
+        finance to close that gap.
+      </p>
+      <h2>Mission</h2>
+      <p>
+        To develop AI systems for finance whose outputs can be checked, whose failures can be detected, and
+        whose guarantees are stated precisely.
+      </p>
+      <h2>Vision</h2>
+      <p>Financial AI that institutions and the public can rely on, because its reliability is demonstrated rather than assumed.</p>
+      <h2>Objectives</h2>
+      <ul>
+        <li>Advance methods for verifying AI-generated financial reasoning.</li>
+        <li>Build open benchmarks and evaluation practices for reliability in financial AI.</li>
+        <li>Translate research into tools and demonstrations that practitioners can use.</li>
+        <li>Train and involve student researchers in rigorous, reproducible research.</li>
+      </ul>
+      <h2>Organization</h2>
+      <p>
+        SDAIF is organized around research leads, researchers, collaborators and student researchers. See the
+        <a href={url('/team')}>team page</a> for current members.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

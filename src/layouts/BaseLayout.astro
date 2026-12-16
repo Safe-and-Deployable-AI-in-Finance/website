@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+import { url, absoluteUrl } from '../lib/url';
+import { previewMode } from '../lib/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string; // path under /public
+  jsonLd?: Record<string, unknown>;
+}
+const { title, description = site.description, image = '/og-default.png', jsonLd } = Astro.props;
+
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.fullName}`;
+// Canonical and OG URLs are derived from SITE_URL, so they move with the domain.
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImage = absoluteUrl(image, Astro.site);
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ResearchOrganization',
+  name: `${site.name}: ${site.fullName}`,
+  alternateName: site.name,
+  url: absoluteUrl('/', Astro.site),
+  logo: absoluteUrl('/favicon.svg', Astro.site),
+  email: site.email,
+  sameAs: Object.values(site.social).filter(Boolean),
+};
+---
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <meta name="theme-color" content="#061d33" />
+    {previewMode && <meta name="robots" content="noindex" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd ?? orgLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {previewMode && (
+      <div class="preview-banner" role="note">
+        Preview build: entries marked “Placeholder” are examples and are hidden on the live site.
+      </div>
+    )}
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .preview-banner {
+    background: #fff4d6;
+    color: #5a4200;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 0.4rem 1rem;
+  }
+</style>

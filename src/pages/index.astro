@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import ResearchCard from '../components/ResearchCard.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import NewsItem from '../components/NewsItem.astro';
+import EmptyState from '../components/ui/EmptyState.astro';
+import Button from '../components/ui/Button.astro';
+import { visible } from '../lib/content';
+import { url } from '../lib/url';
+
+const research = (await visible('research')).sort((a, b) => a.data.order - b.data.order);
+const pubs = (await visible('publications'))
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.year - a.data.year)
+  .slice(0, 3);
+const news = (await visible('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+---
+<BaseLayout>
+  <Hero />
+
+  <section class="section mission">
+    <div class="container mission-grid">
+      <div>
+        <p class="eyebrow">About SDAIF</p>
+        <h2>Research where formal methods, language models and finance meet</h2>
+      </div>
+      <div class="mission-text">
+        <p>
+          <strong>Mission.</strong> To develop AI systems for finance whose outputs can be checked, whose
+          failures can be detected, and whose guarantees are stated precisely.
+        </p>
+        <p>
+          <strong>Vision.</strong> Financial AI that institutions and the public can rely on, because its
+          reliability is demonstrated rather than assumed.
+        </p>
+        <a class="text-link" href={url('/about')}>More about SDAIF →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Research</p>
+          <h2>Research directions</h2>
+        </div>
+        <a class="text-link" href={url('/research')}>All research areas →</a>
+      </div>
+      <div class="grid grid--research">
+        {research.map((r) => <ResearchCard id={r.id} {...r.data} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <div class="section-head small">
+          <h2>Selected publications</h2>
+          <a class="text-link" href={url('/publications')}>All publications →</a>
+        </div>
+        {pubs.length ? pubs.map((p) => <PublicationItem pub={p.data} compact />) : (
+          <EmptyState title="Publications coming soon">Our first publications will be listed here.</EmptyState>
+        )}
+      </div>
+      <div>
+        <div class="section-head small">
+          <h2>Latest news</h2>
+          <a class="text-link" href={url('/news')}>All news →</a>
+        </div>
+        {news.length ? news.map((n) => <NewsItem id={n.id} data={n.data} />) : (
+          <EmptyState title="No announcements yet">News, events and opportunities will appear here.</EmptyState>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta-inner">
+      <div>
+        <h2>Collaborate with SDAIF</h2>
+        <p>We welcome researchers, students and practitioners interested in safe and verifiable AI for finance.</p>
+      </div>
+      <div class="cta-actions">
+        <Button href="/join" variant="solid" arrow>Join / Contact</Button>
+        <Button href="/team" variant="outline">Meet the team</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-8);
+    align-items: start;
+  }
+  .mission-grid h2 { max-width: 18ch; }
+  .mission-text p { font-size: var(--step-1); }
+  .mission-text strong { color: var(--text-strong); }
+  .text-link { font-weight: 600; text-decoration: none; }
+  .text-link:hover { text-decoration: underline; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--space-8);
+  }
+  .section-head.small { margin-bottom: var(--space-3); align-items: baseline; }
+  .section-head.small h2 { font-size: var(--step-2); }
+  .cta {
+    background:
+      radial-gradient(700px 260px at 90% 50%, rgba(67, 200, 237, 0.16), transparent 60%),
+      var(--navy-900);
+    color: var(--text-on-dark-muted);
+    padding-block: var(--space-8);
+  }
+  .cta-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+  }
+  .cta h2 { color: var(--white); margin-bottom: var(--space-2); }
+  .cta p { margin: 0; max-width: 52ch; }
+  .cta-actions { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+  @media (max-width: 900px) {
+    .mission-grid, .two-col { grid-template-columns: 1fr; gap: var(--space-6); }
+  }
+</style>

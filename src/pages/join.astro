@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Icon from '../components/ui/Icon.astro';
+import { site } from '../config/site';
+
+const paths = [
+  {
+    title: 'Research collaboration',
+    text: 'Researchers in formal methods, machine learning or finance who want to work with us on joint projects, benchmarks or papers.',
+  },
+  {
+    title: 'Student opportunities',
+    text: 'Students interested in supervised research on reliable and verifiable AI for finance.',
+  },
+  {
+    title: 'Industry and practitioners',
+    text: 'Practitioners who can share real-world requirements, evaluate prototypes, or help shape research questions.',
+  },
+];
+---
+<BaseLayout title="Join / Contact" description="Collaborate with SDAIF: research collaboration, student opportunities and contact details.">
+  <PageHeader eyebrow="Join / Contact" title="Work with us" lead="We welcome collaborators, students and practitioners who share our interest in safe and verifiable AI for finance." />
+  <section class="section section--subtle">
+    <div class="container grid grid--3">
+      {paths.map((p) => (
+        <div class="path"><h3>{p.title}</h3><p>{p.text}</p></div>
+      ))}
+    </div>
+  </section>
+  <section class="section">
+    <div class="container contact">
+      <h2>Contact</h2>
+      <p>Write to us with a short description of your background and interests.</p>
+      <ul>
+        <li><Icon name="mail" size={22} /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        {site.social.github && <li><Icon name="github" size={22} /><a href={site.social.github} rel="noopener noreferrer">GitHub</a></li>}
+        {site.social.linkedin && <li><Icon name="linkedin" size={22} /><a href={site.social.linkedin} rel="noopener noreferrer">LinkedIn</a></li>}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .path {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--blue-500);
+    border-radius: var(--radius);
+    padding: var(--space-6);
+  }
+  .path p { margin: 0; }
+  .contact ul { list-style: none; padding: 0; display: grid; gap: var(--space-3); }
+  .contact li { display: flex; gap: var(--space-3); align-items: center; color: var(--navy-700); }
+</style>

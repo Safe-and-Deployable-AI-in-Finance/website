@@ -1,0 +1,35 @@
+---
+import Badge from './ui/Badge.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  id: string;
+  data: { title: string; summary: string; status: string; placeholder: boolean };
+}
+const { id, data } = Astro.props;
+---
+<a class="project" href={url(`/projects/${id}`)}>
+  <p class="meta">
+    <Badge>{data.status === 'ongoing' ? 'Ongoing' : 'Completed'}</Badge>
+    {data.placeholder && <Badge tone="placeholder">Placeholder</Badge>}
+  </p>
+  <h3>{data.title}</h3>
+  <p>{data.summary}</p>
+</a>
+
+<style>
+  .project {
+    display: block;
+    padding: var(--space-6);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--blue-500);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--text);
+    text-decoration: none;
+    transition: box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+  .project:hover { box-shadow: var(--shadow); border-left-color: var(--accent); color: var(--text); }
+  .meta { display: flex; gap: 0.4rem; margin-bottom: var(--space-3); }
+  p:last-child { margin: 0; font-size: 0.97rem; }
+</style>

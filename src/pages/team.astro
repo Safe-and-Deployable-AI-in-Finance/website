@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import TeamCard from '../components/TeamCard.astro';
+import EmptyState from '../components/ui/EmptyState.astro';
+import { visible } from '../lib/content';
+
+const people = (await visible('team')).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { key: 'lead', title: 'Research leads' },
+  { key: 'researcher', title: 'Researchers' },
+  { key: 'collaborator', title: 'Collaborators' },
+  { key: 'student', title: 'Student researchers' },
+] as const;
+---
+<BaseLayout title="Team" description="The researchers, collaborators and students behind SDAIF.">
+  <PageHeader eyebrow="Team" title="Our team" lead="Researchers, collaborators and students working on safe and deployable AI in finance." />
+  <section class="section">
+    <div class="container">
+      {people.length === 0 && <EmptyState title="Team profiles coming soon">Profiles appear here once each member has approved theirs.</EmptyState>}
+      {groups.map((g) => {
+        const members = people.filter((p) => p.data.group === g.key);
+        return members.length > 0 && (
+          <section class="group">
+            <h2>{g.title}</h2>
+            <div class="grid grid--2">{members.map((m) => <TeamCard id={m.id} data={m.data} />)}</div>
+          </section>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .group + .group { margin-top: var(--space-8); }
+  .group h2 { font-size: var(--step-2); }
+</style>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import EmptyState from '../../components/ui/EmptyState.astro';
+import { visible } from '../../lib/content';
+
+const all = (await visible('projects')).sort((a, b) => a.data.order - b.data.order);
+const ongoing = all.filter((p) => p.data.status === 'ongoing');
+const completed = all.filter((p) => p.data.status === 'completed');
+---
+<BaseLayout title="Projects" description="Ongoing and completed SDAIF research projects.">
+  <PageHeader eyebrow="Projects" title="Research projects" lead="Ongoing and completed projects, their objectives, methods and contributions." />
+  <section class="section">
+    <div class="container">
+      <h2>Ongoing</h2>
+      {ongoing.length ? <div class="grid grid--2">{ongoing.map((p) => <ProjectCard id={p.id} data={p.data} />)}</div> : (
+        <EmptyState title="Project pages coming soon">Public descriptions of our projects will be added here.</EmptyState>
+      )}
+      {completed.length > 0 && (
+        <>
+          <h2 class="mt">Completed</h2>
+          <div class="grid grid--2">{completed.map((p) => <ProjectCard id={p.id} data={p.data} />)}</div>
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .mt { margin-top: var(--space-8); }
+</style>

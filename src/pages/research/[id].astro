@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import PublicationItem from '../../components/PublicationItem.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { visible } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const { visible } = await import('../../lib/content');
+  const entries = await visible('research');
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const pubs = (await visible('publications')).filter((p) => p.data.areas.some((a) => a.id === entry.id));
+const projects = (await visible('projects')).filter((p) => p.data.areas.some((a) => a.id === entry.id));
+---
+<BaseLayout title={entry.data.title} description={entry.data.summary}>
+  <PageHeader eyebrow="Research area" title={entry.data.title} lead={entry.data.summary} />
+  <section class="section">
+    <div class="container prose"><Content /></div>
+  </section>
+  {projects.length > 0 && (
+    <section class="section section--subtle section--tight">
+      <div class="container">
+        <h2>Related projects</h2>
+        <div class="grid grid--2">{projects.map((p) => <ProjectCard id={p.id} data={p.data} />)}</div>
+      </div>
+    </section>
+  )}
+  {pubs.length > 0 && (
+    <section class="section section--tight">
+      <div class="container">
+        <h2>Related publications</h2>
+        {pubs.map((p) => <PublicationItem pub={p.data} />)}
+      </div>
+    </section>
+  )}
+</BaseLayout>

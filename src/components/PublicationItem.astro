@@ -1,0 +1,64 @@
+---
+import Badge from './ui/Badge.astro';
+import { pubTypeLabel, statusLabel } from '../lib/content';
+
+interface Props {
+  pub: {
+    title: string;
+    authors: { name: string }[];
+    type: string;
+    status: string;
+    venue: string;
+    venueShort?: string;
+    year: number;
+    archival: boolean;
+    doi?: string;
+    url?: string;
+    pdf?: string;
+    code?: string;
+    abstract?: string;
+    placeholder: boolean;
+    public: boolean;
+  };
+  compact?: boolean;
+}
+const { pub, compact = false } = Astro.props;
+const doiUrl = pub.doi ? `https://doi.org/${pub.doi}` : undefined;
+const titleHref = doiUrl ?? pub.url;
+---
+<article class="pub">
+  <div class="meta">
+    <Badge tone="neutral">{pubTypeLabel[pub.type]}</Badge>
+    {statusLabel[pub.status] !== pubTypeLabel[pub.type] && <Badge>{statusLabel[pub.status]}</Badge>}
+    {!pub.archival && <Badge tone="neutral">Non-archival</Badge>}
+    {pub.placeholder && <Badge tone="placeholder">Placeholder</Badge>}
+    {!pub.public && !pub.placeholder && <Badge tone="placeholder">Awaiting approval</Badge>}
+  </div>
+  <h3>{titleHref ? <a href={titleHref} rel="noopener noreferrer">{pub.title}</a> : pub.title}</h3>
+  <p class="authors">{pub.authors.map((a) => a.name).join(', ')}</p>
+  <p class="venue"><em>{pub.venue}</em>{pub.venueShort && ` (${pub.venueShort})`}, {pub.year}</p>
+  {!compact && pub.abstract && <p class="abstract">{pub.abstract}</p>}
+  {(doiUrl || pub.pdf || pub.code || pub.url) && (
+    <p class="links">
+      {doiUrl && <a href={doiUrl} rel="noopener noreferrer">DOI</a>}
+      {pub.url && !doiUrl && <a href={pub.url} rel="noopener noreferrer">Paper</a>}
+      {pub.pdf && <a href={pub.pdf} rel="noopener noreferrer">PDF</a>}
+      {pub.code && <a href={pub.code} rel="noopener noreferrer">Code</a>}
+    </p>
+  )}
+</article>
+
+<style>
+  .pub {
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--border);
+  }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: var(--space-3); }
+  h3 { font-size: var(--step-1); margin-bottom: var(--space-2); }
+  h3 a { color: var(--text-strong); text-decoration: none; }
+  h3 a:hover { color: var(--link); text-decoration: underline; }
+  .authors { margin: 0; }
+  .venue { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+  .abstract { margin-top: var(--space-3); font-size: 0.95rem; max-width: 80ch; }
+  .links { display: flex; gap: var(--space-4); margin: var(--space-3) 0 0; font-weight: 600; font-size: 0.9rem; }
+</style>

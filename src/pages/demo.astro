@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import EmptyState from '../components/ui/EmptyState.astro';
+
+/**
+ * Demos run as separate applications (e.g. Hugging Face Spaces) and are only
+ * linked from here, so the website never depends on an inference service.
+ * Add an entry with a public URL once a demo is approved for release.
+ */
+const demos: { title: string; summary: string; href: string }[] = [];
+---
+<BaseLayout title="Demo" description="Public research prototypes and interactive demonstrations from SDAIF.">
+  <PageHeader eyebrow="Demo" title="Research demonstrations" lead="Public prototypes and interactive tools based on our research." />
+  <section class="section">
+    <div class="container">
+      {demos.length === 0 ? (
+        <EmptyState title="Demonstrations are forthcoming">
+          Interactive demonstrations of our research will be published here as they become available.
+        </EmptyState>
+      ) : (
+        <div class="grid grid--2">
+          {demos.map((d) => (
+            <a class="demo" href={d.href} rel="noopener noreferrer"><h3>{d.title}</h3><p>{d.summary}</p></a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

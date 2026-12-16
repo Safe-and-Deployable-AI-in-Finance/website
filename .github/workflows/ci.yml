@@ -1,0 +1,30 @@
+name: Build check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx astro check
+      - run: npm run build
+      # The site must also build under a sub-path, which guards against hard-coded links.
+      - run: npm run build -- --outDir dist-subpath
+        env:
+          BASE_PATH: /subpath-test
+      - name: No hard-coded root links in sub-path build
+        run: |
+          if grep -rhoE '(href|src)="/([^/"][^"]*)?"' dist-subpath --include=*.html | grep -v '"/subpath-test' ; then
+            echo "Found links that ignore BASE_PATH. Use url() from src/lib/url.ts."; exit 1
+          fi
