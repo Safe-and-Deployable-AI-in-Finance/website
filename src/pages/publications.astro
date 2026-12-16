@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import EmptyState from '../components/ui/EmptyState.astro';
+import { visible } from '../lib/content';
+
+const pubs = (await visible('publications')).sort((a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title));
+const years = [...new Set(pubs.map((p) => p.data.year))];
+---
+<BaseLayout title="Publications" description="Conference papers, journal articles, preprints and technical reports by SDAIF researchers.">
+  <PageHeader eyebrow="Publications" title="Publications" lead="Conference papers, journal articles, workshop papers, preprints and technical reports." />
+  <section class="section">
+    <div class="container">
+      {pubs.length === 0 && <EmptyState title="Publications coming soon">Our publications will be listed here.</EmptyState>}
+      {years.map((year) => (
+        <section class="year" aria-labelledby={`y${year}`}>
+          <h2 id={`y${year}`}>{year}</h2>
+          <div>{pubs.filter((p) => p.data.year === year).map((p) => <PublicationItem pub={p.data} />)}</div>
+        </section>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .year { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-6); margin-bottom: var(--space-7); }
+  .year h2 { font-size: var(--step-2); color: var(--blue-600); padding-top: var(--space-5); }
+  @media (max-width: 720px) { .year { grid-template-columns: 1fr; gap: 0; } }
+</style>

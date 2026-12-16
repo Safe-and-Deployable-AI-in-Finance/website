@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import NewsItem from '../../components/NewsItem.astro';
+import EmptyState from '../../components/ui/EmptyState.astro';
+import { visible } from '../../lib/content';
+
+const news = (await visible('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<BaseLayout title="News" description="Announcements, publications, events and opportunities from SDAIF.">
+  <PageHeader eyebrow="News" title="News and announcements" lead="Research announcements, publications, events and opportunities." />
+  <section class="section">
+    <div class="container narrow">
+      {news.length ? news.map((n) => <NewsItem id={n.id} data={n.data} />) : (
+        <EmptyState title="No announcements yet">News will appear here.</EmptyState>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .narrow { max-width: 820px; }
+</style>

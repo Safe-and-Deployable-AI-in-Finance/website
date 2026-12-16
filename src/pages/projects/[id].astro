@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const { visible } = await import('../../lib/content');
+  const entries = await visible('projects');
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { links, collaborators, areas } = entry.data;
+---
+<BaseLayout title={entry.data.title} description={entry.data.summary}>
+  <PageHeader eyebrow={entry.data.status === 'ongoing' ? 'Ongoing project' : 'Completed project'} title={entry.data.title} lead={entry.data.summary} />
+  <section class="section">
+    <div class="container layout">
+      <div class="prose"><Content /></div>
+      <aside>
+        {areas.length > 0 && (<><h2>Research areas</h2><ul>{areas.map((a) => <li><a href={url(`/research/${a.id}`)}>{a.id.replace(/-/g, ' ')}</a></li>)}</ul></>)}
+        {collaborators.length > 0 && (<><h2>Collaborators</h2><ul>{collaborators.map((c) => <li>{c}</li>)}</ul></>)}
+        {(links.code || links.demo || links.paper) && (
+          <><h2>Links</h2><ul>
+            {links.paper && <li><a href={links.paper} rel="noopener noreferrer">Paper</a></li>}
+            {links.code && <li><a href={links.code} rel="noopener noreferrer">Code</a></li>}
+            {links.demo && <li><a href={links.demo} rel="noopener noreferrer">Demo</a></li>}
+          </ul></>
+        )}
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .layout { display: grid; grid-template-columns: 1fr 260px; gap: var(--space-8); }
+  aside h2 { font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 var(--space-3); }
+  aside ul { list-style: none; padding: 0; margin: 0 0 var(--space-6); text-transform: capitalize; }
+  @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,33 @@
+# One entry per publication. Prefer a DOI: links are built from it.
+# `public: true` only after the authors approve the listing.
+- id: smt-verdict-nesy-fm-2027
+  title: "What Does an SMT Verdict Establish? Evidence-Grounded Verification of LLM Financial Answers"
+  authors:
+    - name: "Samraggi Ghosh"
+    - name: "Debela Desalegn Yadeta"
+    - name: "Chaewon Yoon"
+  type: workshop
+  status: accepted
+  venue: "NeSy-FM Workshop @ AAAI 2027: Neuro-Symbolic AI in Large Foundation Models"
+  year: 2027
+  archival: false
+  abstract: >-
+    Large Language Models, which have shown strong potential across financial applications, including financial chatbots where accuracy, reliability, and trustworthiness are crucial, sometimes struggle with numerical calculations, complex multistep problems, and correctly interpreting the specific financial quantities. While symbolic solvers like Z3 provide deterministic mathematical verification, their conclusions are only as reliable as the formal representations supplied to them. To address this, we present FinEntail-SMT, a neuro-symbolic framework that combines LLM-based autoformalization, evidence grounding, and satisfiability modulo theories (SMT) verification. First, an LLM rewrites a question, its evidence, and a recorded GPT-4o-mini answer as a typed JSON intermediate representation (IR); then, a deterministic checker tests whether each input is supported by the evidence; and the Z3 SMT solver verifies whether the IR's constraints entail the claimed value. We evaluate the framework on 484 FinQA questions involving tables and textual evidence, plus 16 manually prepared cases. The refined pipeline, incorporating improved IR extraction and verification procedures, achieves 88.4% conclusive verification coverage (442/500), with 308 PASS, 134 FAIL, and 58 NOT_APPLICABLE verdicts, compared with 30.0% coverage in the earlier pipeline. Numerical grounding checks match 436 of 447 evaluated non-abstaining cases. A Python executor agrees with Z3 on every computed value in FinQA, yet on 15 constructed diagnostic IRs it returns a value for all six contradictory IRs that Z3 flags as inconsistent, indicating that Z3's added value lies in constraint-level checking rather than arithmetic. Crucially, comparison with adjudicated references shows that 60 of 306 scored PASS cases (about one in five) rest on an incorrect IR value, while most FAIL verdicts reflect rounding or truncation of the stated answer rather than an incorrect result, showing that solver verdicts alone cannot provide a semantic correctness guarantee. Our findings therefore suggest that evidence grounding, solver entailment, and semantic correctness of the formalized representation must be treated as essential complementary components of SMT-based verification.
+  url: "https://openreview.net/forum?id=SNDUUmwRJJ"
+  pdf: "https://openreview.net/pdf?id=SNDUUmwRJJ"
+  areas: [formal-verification, reliable-llms, neuro-symbolic-ai]
+  featured: true
+  public: true        # OpenReview: readers "Everyone", CC BY 4.0, public release authorized
+
+- id: example-preprint
+  title: "Example preprint title"
+  authors:
+    - name: "Author One"
+    - name: "Author Two"
+  type: preprint
+  status: preprint
+  venue: "arXiv"
+  year: 2027
+  abstract: "Placeholder entry showing how a preprint with an abstract is displayed."
+  placeholder: true
+  public: false
