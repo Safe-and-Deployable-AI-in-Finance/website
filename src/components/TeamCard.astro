@@ -17,7 +17,11 @@ interface Props {
   };
 }
 const { id, data } = Astro.props;
-const profile = id && data.sections && data.sections.length > 0 ? url(`/team/${id}`) : undefined;
+// "Full profile": an on-site page when the member has `sections`, otherwise their LinkedIn.
+const internal = id && data.sections && data.sections.length > 0 ? url(`/team/${id}`) : undefined;
+const profile = internal ?? data.links.linkedin;
+const external = !internal && !!profile;
+const ext = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 const initials = data.name
   .split(/\s+/)
   .filter((w) => /^[A-Za-z]/.test(w))
@@ -32,18 +36,18 @@ const initials = data.name
     <span class="avatar" aria-hidden="true">{initials}</span>
   )}
   <div>
-    <h3>{profile ? <a href={profile}>{data.name}</a> : data.name} {data.placeholder && <Badge tone="placeholder">Placeholder</Badge>}</h3>
+    <h3>{profile ? <a href={profile} {...ext}>{data.name}</a> : data.name} {data.placeholder && <Badge tone="placeholder">Placeholder</Badge>}</h3>
     <p class="role">{data.role}</p>
     {data.affiliation && <p class="aff">{data.affiliation}</p>}
     {data.bio && data.bio.split(/\n\s*\n/).map((para) => <p class="bio">{para}</p>)}
     <p class="links">
-      {profile && <a href={profile}>Full profile →</a>}
+      {profile && <a href={profile} {...ext}>Full profile →</a>}
       {data.links.website && <a href={data.links.website} rel="noopener noreferrer">Website</a>}
       {data.links.scholar && <a href={data.links.scholar} rel="noopener noreferrer">Scholar</a>}
       {data.links.openreview && <a href={data.links.openreview} rel="noopener noreferrer">OpenReview</a>}
       {data.links.orcid && <a href={`https://orcid.org/${data.links.orcid}`} rel="noopener noreferrer">ORCID</a>}
       {data.links.github && <a href={data.links.github} rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" size={18} /></a>}
-      {data.links.linkedin && <a href={data.links.linkedin} rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" size={18} /></a>}
+      {data.links.linkedin && !external && <a href={data.links.linkedin} rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" size={18} /></a>}
     </p>
   </div>
 </article>
