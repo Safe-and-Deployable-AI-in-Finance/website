@@ -12,7 +12,8 @@
 
     Her research focuses on trustworthy and verifiable AI, formal methods, neuro-symbolic reasoning, and reliable large language models for financial applications. Her work explores the integration of mathematical verification, SMT solvers, uncertainty estimation and risk-aware decision-making to improve the reliability of AI systems in finance.
   # TODO: add Sam's LinkedIn URL; it becomes the "Full profile" link.
-  links: {}
+  links:
+     linkedin: https://www.linkedin.com/in/samraggi-ghosh-343376167/
   order: 1
   public: true
 
