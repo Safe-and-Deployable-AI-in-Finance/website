@@ -1,6 +1,21 @@
 # Team profiles are opt-in: a profile is shown only when its owner has
 # approved the text and `public` is set to true. Never add personal details
 # (email, phone, location) beyond what the person has chosen to publish.
+- id: samraggi-ghosh
+  name: Samraggi Ghosh
+  role: Founder & Research Lead | AI Researcher
+  group: lead
+  affiliation: City, University of London
+  photo: /team/samraggi-ghosh.jpg
+  bio: |-
+    Samraggi is the Founder and Research Lead of Safe and Deployable AI in Finance (SDAIF). She holds an MSc in Artificial Intelligence with Distinction from City, University of London, and an MSc in Pure Mathematics with Distinction. She is also a CSIR-UGC NET Junior Research Fellowship (JRF) qualifier in Mathematical Sciences.
+
+    Her research focuses on trustworthy and verifiable AI, formal methods, neuro-symbolic reasoning, and reliable large language models for financial applications. Her work explores the integration of mathematical verification, SMT solvers, uncertainty estimation and risk-aware decision-making to improve the reliability of AI systems in finance.
+  # TODO: add Sam's LinkedIn URL; it becomes the "Full profile" link.
+  links: {}
+  order: 1
+  public: true
+
 - id: placeholder-lead
   name: Research Lead
   role: Research Lead
@@ -21,9 +36,10 @@
   public: false
 - id: debela-desalegn-yadeta
   name: Debela Desalegn Yadeta
-  role: Senior AI Researcher, Senior Data Scientist and AI/ML Engineer
+  role: Senior Researcher
   group: researcher
   affiliation: Addis Ababa University; Kifiya Financial Technology
+  photo: /team/debela-desalegn-yadeta.jpg
   bio: >-
     Debela works on evidence grounding and evaluation at SDAIF, with a focus on
     making AI-generated financial answers verifiable. He contributes to FinEntail-SMT,
